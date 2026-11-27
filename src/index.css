@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bd-charcoal: #25282d;
+    --bd-graphite: #343941;
+    --bd-platinum: #c2c8ce;
+    --bd-blue: #356dd8;
+    --bd-champagne: #c2a16a;
+    --bd-pearl: #f8f8f6;
+    --bd-concrete: #e9eaeb;
+    --bd-silver-grey: #eff1f2;
+    --bd-ivory: #f7f4ef;
+    --bd-slate: #29323c;
+    --bd-body: #424950;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--bd-slate);
+    background-color: var(--bd-pearl);
+  }
+
+  body {
+    overflow-x: hidden;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--bd-body);
+    background-color: var(--bd-pearl);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-wrap: balance;
+  }
+}
+
+/* Borderless editorial CTA underline animation */
+.cta-editorial {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: transparent;
+  border: none;
+  outline: none;
+  border-radius: 0;
+  padding: 0.5rem 0;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.15rem;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform-origin: right center;
+  transform: scaleX(0.32);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-editorial:hover::after,
+.cta-editorial:focus-visible::after {
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+.cta-editorial svg {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-editorial:hover svg,
+.cta-editorial:focus-visible svg {
+  transform: translateX(4px);
+}
+
+/* Quiet architectural divider */
+.hairline-dark {
+  border-color: rgba(41, 50, 60, 0.14);
+}
+
+.hairline-light {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eff1f2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #343941;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cta-editorial::after,
+  .cta-editorial svg {
+    transition: none;
+  }
+}

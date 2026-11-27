@@ -1,0 +1,6 @@
+{
+  "name": "Black Diamond Epoxy",
+  "description": "Professional epoxy work, decorative flake floors, metallic epoxy designs, and cement grinding for garages, homes, backyards, and mancaves.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
